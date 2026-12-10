@@ -1143,6 +1143,7 @@
                 if (
                     currentFilter !== "all" &&
                     currentFilter !== project.category
+                    project.title !== "In Progress..."
                 ) {
                     continue;
                 }
@@ -1153,6 +1154,11 @@
                 const card = document.createElement("article");
 
                 card.className = "card";
+                // Always display the In Progress card last
+
+                if (project.title === "In Progress...") {
+                    card.style.order = "999";
+                }
 
 
                 // Chess piece
@@ -1248,7 +1254,7 @@
 
                     !repo.fork &&
 
-                    !/genre|lyrics/i.test(repo.name) &&
+                    !/genre|lyrics|insy669|insy674-684|mgsc661|rxlookup/i.test(repo.name) &&
 
                     repo.name.toLowerCase() !==
                         `${githubUsername}.github.io` &&
