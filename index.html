@@ -1,4 +1,680 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fidan Shiraliyeva — Data Science & AI</title>
+
+    <style>
+
+        /* ========================================
+           1. COLOURS AND GLOBAL STYLING
+        ======================================== */
+
+        :root {
+            --paper: #f7f4eb;
+            --ink: #202b25;
+            --green: #214b3c;
+            --muted: #637069;
+            --line: #d9d9ca;
+            --gold: #b99a61;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 16px/1.65 system-ui, sans-serif;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        nav, main, footer {
+            max-width: 1120px;
+            margin: auto;
+            padding: 24px 32px;
+        }
+
+        h1, h2, h3 {
+            font-family: Georgia, serif;
+            line-height: 1.1;
+            font-weight: normal;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: clamp(42px, 7vw, 88px);
+            letter-spacing: -0.055em;
+        }
+
+        h2 {
+            font-size: 44px;
+            letter-spacing: -0.035em;
+        }
+
+        h3 {
+            font-size: 27px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .lead {
+            font-size: 19px;
+            color: var(--muted);
+            max-width: 650px;
+        }
+
+
+        /* ========================================
+           2. NAVIGATION
+        ======================================== */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+        }
+
+        nav div {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--green);
+        }
+
+
+        /* ========================================
+           3. INTRODUCTION
+        ======================================== */
+
+        .hero {
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            margin-bottom: 24px;
+        }
+
+        .hero-description {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 19px;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--green);
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 3px;
+            margin: 8px 8px 0 0;
+            border: 1px solid var(--green);
+            transition: opacity 0.2s;
+        }
+
+        .button:hover {
+            opacity: 0.8;
+        }
+
+        .secondary {
+            background: transparent;
+            color: var(--green);
+        }
+
+
+        /* ========================================
+           4. SECTION LAYOUT
+        ======================================== */
+
+        .section {
+            padding: 48px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .sectionhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin-bottom: 26px;
+        }
+
+
+        /* ========================================
+           5. PROJECT CARDS
+        ======================================== */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            border: 1px solid var(--line);
+            padding: 26px;
+            background: #fcfaf4;
+
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--green);
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .piece {
+            font-size: 38px;
+            color: var(--green);
+            line-height: 1;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tags span {
+            font-size: 11px;
+            padding: 3px 9px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+        }
+
+        .card a {
+            margin-top: auto;
+            font-size: 14px;
+            font-weight: 650;
+            color: var(--green);
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        button {
+            font: inherit;
+            font-size: 13px;
+            background: transparent;
+            border: 1px solid var(--line);
+            padding: 7px 13px;
+            border-radius: 20px;
+            cursor: pointer;
+            color: var(--ink);
+        }
+
+        button.active {
+            background: var(--green);
+            color: white;
+            border-color: var(--green);
+        }
+
+
+        /* ========================================
+           6. EDUCATION
+        ======================================== */
+
+        .edu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 28px;
+        }
+
+        .edu article {
+            padding: 24px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .edu p {
+            margin: 8px 0;
+            color: var(--muted);
+        }
+
+        .edu h4 {
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin: 24px 0 8px;
+        }
+
+        .courses {
+            padding-left: 19px;
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .courses li {
+            padding: 3px 0;
+        }
+
+
+        /* ========================================
+           7. PERSONAL INTERESTS AND POLAROIDS
+        ======================================== */
+
+        .interests {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 26px;
+            margin-top: 32px;
+        }
+
+        .interest-group h3 {
+            color: var(--green);
+            margin-bottom: 20px;
+        }
+
+        .polaroid-pair {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .polaroid {
+            margin: 0;
+            background: #fffdf7;
+            padding: 12px 12px 8px;
+
+            box-shadow: 2px 5px 15px #202b2520;
+            border: 1px solid #e7e2d5;
+
+            transform: rotate(-2deg);
+            transition: transform 0.3s;
+        }
+
+        .polaroid:nth-child(2) {
+            transform: rotate(2deg);
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.025);
+        }
+
+        .snapshot {
+            aspect-ratio: 4 / 3;
+            background: #e7e5d9;
+
+            position: relative;
+            overflow: hidden;
+
+            display: grid;
+            place-items: center;
+        }
+
+        .snapshot img,
+        .snapshot video {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            inset: 0;
+        }
+
+        .snapshot img {
+            object-fit: cover;
+        }
+
+        .snapshot video {
+            object-fit: contain;
+            background: #18251e;
+        }
+
+        .polaroid figcaption {
+            min-height: 100px;
+            padding: 12px 5px;
+            font: italic 17px/1.4 Georgia, serif;
+            color: var(--green);
+            overflow-wrap: anywhere;
+        }
+
+
+        /* Personal concert note */
+
+        .concert-note {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--muted);
+
+            margin-top: 28px;
+            padding-left: 14px;
+            border-left: 2px solid var(--gold);
+        }
+
+
+        /* ========================================
+           8. CONTACT AND FOOTER
+        ======================================== */
+
+        .contact {
+            background: var(--green);
+            color: var(--paper);
+            padding: 40px;
+            margin: 30px 0;
+        }
+
+        .contact a {
+            margin-right: 20px;
+        }
+
+        footer {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 4px;
+        }
+
+
+        /* ========================================
+           9. MOBILE RESPONSIVENESS
+        ======================================== */
+
+        @media (max-width: 700px) {
+
+            nav, main, footer {
+                padding: 20px;
+            }
+
+            .hero {
+                padding: 40px 0;
+            }
+
+            .cards,
+            .edu {
+                grid-template-columns: 1fr;
+            }
+
+            .sectionhead {
+                display: block;
+            }
+
+            h2 {
+                font-size: 36px;
+            }
+
+            .interests {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .polaroid-pair {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
+            }
+
+            .polaroid {
+                padding: 8px;
+            }
+
+            .polaroid figcaption {
+                font-size: 15px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            * {
+                scroll-behavior: auto;
+                transition: none !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- ========================================
+         NAVIGATION
+    ======================================== -->
+
+    <nav>
+
+        <a class="brand" href="#">
+            ♞ &nbsp; FS
+        </a>
+
+        <div>
+
+            <a href="#projects">Projects</a>
+
+            <a href="#education">Education</a>
+
+            <a href="#about">Interests</a>
+
+            <a href="https://github.com/shiraliyeva">
+                GitHub ↗
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <main>
+
+        <!-- ========================================
+             INTRODUCTION
+        ======================================== -->
+
+        <section class="hero">
+
+            <p class="eyebrow">
+                Data Science · Machine Learning · Applied AI
+            </p>
+
+            <h1>
+                Fidan Shiraliyeva
+            </h1>
+
+            <p class="hero-description">
+                Master of Management in Analytics candidate at McGill
+                University, with a background in Mathematics and Pharmacology.
+            </p>
+
+            <a class="button" href="#projects">
+                Explore my work ↓
+            </a>
+
+            <a class="button secondary"
+               href="https://www.linkedin.com/in/fidanshiraliyeva/">
+                LinkedIn ↗
+            </a>
+
+        </section>
+
+
+        <!-- ========================================
+             SECTION 1: PROJECTS
+        ======================================== -->
+
+        <section class="section" id="projects">
+
+            <div class="sectionhead">
+
+                <div>
+                    <p class="eyebrow">01 / Selected work</p>
+                    <h2>Projects on the board.</h2>
+                </div>
+
+            </div>
+
+
+            <!-- Project filters -->
+
+            <div class="filters" aria-label="Filter projects">
+
+                <button class="active"
+                        data-filter="all"
+                        aria-pressed="true">
+                    All
+                </button>
+
+                <button data-filter="ml" aria-pressed="false">
+                    Machine Learning
+                </button>
+
+                <button data-filter="ai" aria-pressed="false">
+                    Applied AI
+                </button>
+
+                <button data-filter="other" aria-pressed="false">
+                    Optimization & Software
+                </button>
+
+            </div>
+
+
+            <!-- Projects are generated by JavaScript -->
+
+            <div class="cards" id="cards"></div>
+
+            <p id="repo-status"
+               style="font-size: 13px; color: var(--muted)">
+            </p>
+
+        </section>
+
+
+        <!-- ========================================
+             SECTION 2: EDUCATION
+        ======================================== -->
+
+        <section class="section" id="education">
+
+            <p class="eyebrow">02 / Education</p>
+
+            <h2>My foundations.</h2>
+
+            <div class="edu">
+
+
+                <!-- McGill University -->
+
+                <article>
+
+                    <h3>McGill University</h3>
+
+                    <p>Master of Management in Analytics</p>
+
+                    <p>2026–2027</p>
+
+                    <h4>Selected coursework</h4>
+
+                    <ul class="courses">
+
+                        <li>SQL & Databases</li>
+
+                        <li>Machine Learning in Production</li>
+
+                        <li>Multivariate Statistics</li>
+
+                        <li>Introduction to AI and Deep Learning</li>
+
+                        <li>Text Analytics</li>
+
+                        <li>Data Analytics in Accounting</li>
+
+                        <li>Investments & Portfolio Management (MBA)</li>
+
+                        <li>Data Visualization with Power BI</li>
+
+                    </ul>
+
+                </article>
+
+
+                <!-- University of Toronto -->
+
+                <article>
+
+                    <h3>University of Toronto</h3>
+
+                    <p>Honours Bachelor of Science</p>
+
+                    <p>Mathematics and Pharmacology</p>
+
+                    <p>2021–2025</p>
+
+                    <h4>Selected coursework</h4>
+
+                    <ul class="courses">
+
+                        <li>Software Design in Java</li>
+
+                        <li>Software Tools and Systems Programming</li>
+
+                        <li>Nonlinear Optimization</li>
+
+                    </ul>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
         <!-- ========================================
              SECTION 3: PERSONAL INTERESTS
         ======================================== -->
@@ -27,7 +703,7 @@
                     <div class="polaroid-pair">
 
 
-                        <!-- Chess Polaroid 1 -->
+                        <!-- Chess with friends -->
 
                         <figure class="polaroid">
 
@@ -49,7 +725,7 @@
                         </figure>
 
 
-                        <!-- Chess Polaroid 2 -->
+                        <!-- Eric Hansen -->
 
                         <figure class="polaroid">
 
@@ -64,8 +740,8 @@
                             </div>
 
                             <figcaption>
-                                Got to meet Eric Hansen, Canadian
-                                chess grandmaster!
+                                Got to meet Eric Hansen,
+                                Canadian chess grandmaster!
                             </figcaption>
 
                         </figure>
@@ -93,11 +769,15 @@
                             <div class="snapshot">
 
                                 <video
-                                    src="media/handstand.mov"
+                                    src="media/handstand.mp4"
                                     controls
                                     playsinline
                                     preload="metadata"
                                     aria-label="Handstand practice">
+
+                                    Your browser does not support
+                                    video playback.
+
                                 </video>
 
                             </div>
@@ -117,11 +797,15 @@
                             <div class="snapshot">
 
                                 <video
-                                    src="media/pullups.mov"
+                                    src="media/pullups.mp4"
                                     controls
                                     playsinline
                                     preload="metadata"
                                     aria-label="Pull-ups">
+
+                                    Your browser does not support
+                                    video playback.
+
                                 </video>
 
                             </div>
@@ -198,16 +882,7 @@
 
                     <!-- Personal concert note -->
 
-                    <p style="
-                        font-family: Georgia, serif;
-                        font-style: italic;
-                        font-size: 16px;
-                        line-height: 1.6;
-                        color: var(--muted);
-                        margin-top: 28px;
-                        padding-left: 14px;
-                        border-left: 2px solid var(--gold);
-                    ">
+                    <p class="concert-note">
 
                         20 concerts and counting! From Coldplay
                         to The Weeknd to Depeche Mode, my music
@@ -220,3 +895,605 @@
             </div>
 
         </section>
+
+
+        <!-- ========================================
+             CONTACT
+        ======================================== -->
+
+        <section class="contact">
+
+            <h2>Let's connect.</h2>
+
+            <p>
+                I'm interested in opportunities in data science,
+                machine learning and applied AI.
+            </p>
+
+            <a href="https://www.linkedin.com/in/fidanshiraliyeva/">
+                LinkedIn ↗
+            </a>
+
+            <a href="https://github.com/shiraliyeva">
+                GitHub ↗
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         FOOTER
+    ======================================== -->
+
+    <footer>
+        © Fidan Shiraliyeva · Built with curiosity and a love of chess.
+    </footer>
+
+
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+
+    <script>
+
+        const githubUsername = "shiraliyeva";
+
+        const githubBase =
+            `https://github.com/${githubUsername}`;
+
+
+        /* ========================================
+           PROJECT INFORMATION
+
+           Edit this section to add, remove or
+           update your projects.
+        ======================================== */
+
+        const projects = [
+
+
+            // PROJECT 1: RIO TINTO
+
+            {
+                piece: "♛",
+                title: "Rio Tinto Casting Agent",
+                category: "ai",
+
+                description:
+                    "Academic consulting project exploring a " +
+                    "Databricks-based agentic RAG assistant for operational " +
+                    "knowledge.",
+
+                tags: [
+                    "RAG",
+                    "Databricks",
+                    "Data Engineering"
+                ],
+
+                url: null,
+                keywords: [],
+                note: "Client materials confidential · NDA"
+            },
+
+
+            // PROJECT 2: OLIST (BOTH PARTS)
+
+            {
+                piece: "♜",
+                title: "Olist Late Delivery Prediction",
+                category: "ml",
+
+                description:
+                    "Predicting late e-commerce deliveries at order " +
+                    "approval, from predictive modeling to model serving, " +
+                    "deployment and monitoring.",
+
+                tags: [
+                    "Classification",
+                    "FastAPI",
+                    "MLflow",
+                    "Docker"
+                ],
+
+                url:
+                    "https://github.com/shiraliyeva/olist-late-delivery",
+
+                secondUrl:
+                    "https://github.com/shiraliyeva/olist-late-delivery-mlops",
+
+                keywords: []
+            },
+
+
+            // PROJECT 3: EFFICIENT FRONTIER
+
+            {
+                piece: "♞",
+                title: "Efficient Frontier",
+                category: "other",
+
+                description:
+                    "Exploring portfolio allocation and the trade-off " +
+                    "between expected return and risk through " +
+                    "mathematical optimization.",
+
+                tags: [
+                    "Python",
+                    "Portfolio Optimization"
+                ],
+
+                url: `${githubBase}/Efficient-Frontier`,
+                keywords: ["efficient-frontier"]
+            },
+
+
+            // PROJECT 4: DIVING PERFORMANCE SCORING
+
+            {
+                piece: "♞",
+                title: "Automated Diving Performance Scoring",
+                category: "ai",
+
+                description:
+                    "Comparing static and temporal video " +
+                    "representations for predicting diving " +
+                    "performance scores.",
+
+                tags: [
+                    "Computer Vision",
+                    "ResNet",
+                    "LSTM",
+                    "Deep Learning"
+                ],
+
+                url:
+                    "https://github.com/shiraliyeva/Competitive-Diving-ComputerVision",
+
+                keywords: []
+            },
+
+
+            // PROJECT 5: FATIGUE PREDICTION
+
+            {
+                piece: "♙",
+                title: "Next-Day Fatigue Prediction",
+                category: "ml",
+
+                description:
+                    "Comparing statistical and nonlinear models " +
+                    "to investigate predictors of next-day fatigue " +
+                    "and practical bedtime prediction.",
+
+                tags: [
+                    "Regression",
+                    "XGBoost",
+                    "Neural Networks"
+                ],
+
+                url: null,
+                keywords: ["fatigue", "sleep"],
+                note: "Link to repo coming soon"
+            },
+
+
+            // PROJECT 6: VOCABULARY BUILDER
+
+            {
+                piece: "♜",
+                title: "Vocabulary Builder",
+                category: "other",
+
+                description:
+                    "Collaborative Java software design project focusing " +
+                    "on Clean Architecture principles completed at " +
+                    "the University of Toronto.",
+
+                tags: [
+                    "Java",
+                    "Software Design"
+                ],
+
+                url: `${githubBase}/Group101`,
+                keywords: ["group101"]
+            },
+
+
+            // PROJECT 7: IN PROGRESS
+
+            {
+                piece: "♝",
+                title: "In Progress...",
+                category: "ai",
+
+                description:
+                    "A new project is in the works. " +
+                    "More details coming soon.",
+
+                tags: [],
+
+                url: null,
+                keywords: [],
+                note: "Coming soon"
+            }
+
+        ];
+
+
+        /* ========================================
+           PROJECT CARD GENERATION
+        ======================================== */
+
+        let currentFilter = "all";
+
+        let repositories = [];
+
+
+        function renderProjects() {
+
+            const container = document.querySelector("#cards");
+
+            container.replaceChildren();
+
+            const usedRepositories = new Set();
+
+
+            for (const project of projects) {
+
+
+                // Find matching GitHub repositories
+
+                const matches = repositories.filter(repo =>
+
+                    project.keywords.some(keyword =>
+
+                        repo.name.toLowerCase().includes(keyword)
+
+                    )
+
+                );
+
+                const match = matches[0];
+
+
+                // Mark matching repositories as already displayed
+
+                matches.forEach(repo => {
+
+                    usedRepositories.add(
+                        repo.name.toLowerCase()
+                    );
+
+                });
+
+
+                // Prevent explicitly linked repositories
+                // from appearing as duplicate cards
+
+                if (project.url) {
+
+                    const repoName =
+                        project.url.split("/").pop().toLowerCase();
+
+                    usedRepositories.add(repoName);
+
+                }
+
+
+                // Prevent the second Olist repository
+                // from appearing as a separate card
+
+                if (project.secondUrl) {
+
+                    const secondRepoName =
+                        project.secondUrl.split("/").pop().toLowerCase();
+
+                    usedRepositories.add(secondRepoName);
+
+                }
+
+
+                // Apply the selected filter.
+                // In Progress is visible under every filter.
+
+                if (
+                    currentFilter !== "all" &&
+                    currentFilter !== project.category &&
+                    project.title !== "In Progress..."
+                ) {
+
+                    continue;
+
+                }
+
+
+                // Create the project card
+
+                const card = document.createElement("article");
+
+                card.className = "card";
+
+
+                // Always display In Progress last
+
+                if (project.title === "In Progress...") {
+
+                    card.style.order = "999";
+
+                }
+
+
+                // Chess piece
+
+                const piece = document.createElement("span");
+
+                piece.className = "piece";
+
+                piece.textContent = project.piece;
+
+
+                // Project title
+
+                const title = document.createElement("h3");
+
+                title.textContent = project.title;
+
+
+                // Project description
+
+                const description = document.createElement("p");
+
+                description.textContent = project.description;
+
+
+                // Technology tags
+
+                const tags = document.createElement("div");
+
+                tags.className = "tags";
+
+
+                project.tags.forEach(tag => {
+
+                    const element = document.createElement("span");
+
+                    element.textContent = tag;
+
+                    tags.appendChild(element);
+
+                });
+
+
+                card.append(
+                    piece,
+                    title,
+                    description,
+                    tags
+                );
+
+
+                // Add a project note or GitHub link
+
+                if (project.note) {
+
+                    const note = document.createElement("p");
+
+                    note.textContent = project.note;
+
+                    card.appendChild(note);
+
+                } else {
+
+                    const link = document.createElement("a");
+
+                    link.href =
+                        project.url ||
+                        match?.html_url ||
+                        `${githubBase}?tab=repositories`;
+
+                    link.textContent =
+                        match || project.url
+                            ? "View repository ↗"
+                            : "Browse GitHub repositories ↗";
+
+                    link.target = "_blank";
+
+                    link.rel = "noopener noreferrer";
+
+
+                    // Projects with two repositories
+
+                    if (project.secondUrl) {
+
+                        link.textContent =
+                            "Part 1 — Predictive Modeling ↗";
+
+                        card.appendChild(link);
+
+
+                        const secondLink =
+                            document.createElement("a");
+
+                        secondLink.href = project.secondUrl;
+
+                        secondLink.textContent =
+                            "Part 2 — MLOps & Deployment ↗";
+
+                        secondLink.target = "_blank";
+
+                        secondLink.rel = "noopener noreferrer";
+
+                        secondLink.style.marginTop = "0";
+
+                        card.appendChild(secondLink);
+
+                    } else {
+
+                        card.appendChild(link);
+
+                    }
+
+                }
+
+
+                container.appendChild(card);
+
+            }
+
+
+            /* ========================================
+               AUTOMATICALLY INCLUDE OTHER PUBLIC REPOS
+            ======================================== */
+
+            if (currentFilter === "all") {
+
+                const additionalRepositories = repositories.filter(repo =>
+
+                    !usedRepositories.has(repo.name.toLowerCase()) &&
+
+                    !repo.fork &&
+
+                    !/genre|lyrics|insy669|insy674[-_]?684|mgsc661|rxlookup/i.test(repo.name) &&
+
+                    repo.name.toLowerCase() !==
+                        `${githubUsername}.github.io` &&
+
+                    repo.name.toLowerCase() !== githubUsername
+
+                );
+
+
+                for (const repo of additionalRepositories) {
+
+                    const card = document.createElement("article");
+
+                    card.className = "card";
+
+
+                    const title = document.createElement("h3");
+
+                    title.textContent =
+                        repo.name.replace(/[-_]/g, " ");
+
+
+                    const description = document.createElement("p");
+
+                    description.textContent =
+                        repo.description ||
+                        repo.language ||
+                        "GitHub repository";
+
+
+                    const link = document.createElement("a");
+
+                    link.href = repo.html_url;
+
+                    link.textContent = "View repository ↗";
+
+                    link.target = "_blank";
+
+                    link.rel = "noopener noreferrer";
+
+
+                    card.append(
+                        title,
+                        description,
+                        link
+                    );
+
+                    container.appendChild(card);
+
+                }
+
+            }
+
+        }
+
+
+        /* ========================================
+           PROJECT FILTER BUTTONS
+        ======================================== */
+
+        const filterButtons =
+            document.querySelectorAll("[data-filter]");
+
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                currentFilter = button.dataset.filter;
+
+
+                filterButtons.forEach(item => {
+
+                    item.classList.toggle(
+                        "active",
+                        item === button
+                    );
+
+                    item.setAttribute(
+                        "aria-pressed",
+                        String(item === button)
+                    );
+
+                });
+
+
+                renderProjects();
+
+            });
+
+        });
+
+
+        /* ========================================
+           FETCH PUBLIC GITHUB REPOSITORIES
+        ======================================== */
+
+        renderProjects();
+
+
+        fetch(
+            `https://api.github.com/users/${githubUsername}/repos?per_page=100`
+        )
+
+            .then(response => {
+
+                if (!response.ok) {
+
+                    throw new Error("Unable to fetch repositories.");
+
+                }
+
+                return response.json();
+
+            })
+
+            .then(data => {
+
+                if (Array.isArray(data)) {
+
+                    repositories = data;
+
+                    renderProjects();
+
+                }
+
+            })
+
+            .catch(() => {
+
+                document.querySelector("#repo-status").textContent =
+                    "Additional public repositories are available " +
+                    "on my GitHub profile.";
+
+            });
+
+    </script>
+
+</body>
+
+</html>
