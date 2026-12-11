@@ -1091,7 +1091,8 @@
                 ],
 
                 url: null,
-                keywords: ["fatigue", "sleep"]
+                keywords: ["fatigue", "sleep"],
+                note: "Link to repo coming soon"
             },
 
 
@@ -1159,9 +1160,9 @@
             for (const project of projects) {
 
 
-                // Find a matching GitHub repository
+                // Find matching GitHub repositories
 
-                const match = repositories.find(repo =>
+                const matches = repositories.filter(repo =>
 
                     project.keywords.some(keyword =>
 
@@ -1171,16 +1172,18 @@
 
                 );
 
+                const match = matches[0];
+
 
                 // Mark matching repositories as already displayed
 
-                if (match) {
+                matches.forEach(repo => {
 
                     usedRepositories.add(
-                        match.name.toLowerCase()
+                        repo.name.toLowerCase()
                     );
 
-                }
+                });
 
 
                 // Prevent explicitly linked repositories
@@ -1288,7 +1291,7 @@
                 );
 
 
-                // Add a confidentiality note or GitHub link
+                // Add a project note or GitHub link
 
                 if (project.note) {
 
