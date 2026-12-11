@@ -3,6 +3,7 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -365,23 +366,27 @@
             background: #18251e;
         }
 
-        .placeholder {
-            display: grid;
-            justify-items: center;
-            color: var(--muted);
-            gap: 5px;
-        }
-
-        .placeholder span {
-            font-size: 34px;
-        }
-
         .polaroid figcaption {
-            min-height: 76px;
+            min-height: 100px;
             padding: 12px 5px;
             font: italic 17px/1.4 Georgia, serif;
             color: var(--green);
             overflow-wrap: anywhere;
+        }
+
+
+        /* Personal concert note */
+
+        .concert-note {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--muted);
+
+            margin-top: 28px;
+            padding-left: 14px;
+            border-left: 2px solid var(--gold);
         }
 
 
@@ -698,59 +703,45 @@
                     <div class="polaroid-pair">
 
 
-                        <!-- Chess Polaroid 1 -->
+                        <!-- Chess with friends -->
 
                         <figure class="polaroid">
 
                             <div class="snapshot">
 
-                                <div class="placeholder">
-                                    <span>♞</span>
-                                    <small>Photo 1</small>
-                                </div>
-
                                 <img
-                                    src="media/chess-1.jpg"
-                                    alt="Chess photo 1"
+                                    src="media/casual_chess.jpg"
+                                    alt="Playing chess with friends"
                                     loading="lazy"
-                                    hidden
                                 >
 
                             </div>
 
-                            <!-- EDIT YOUR CAPTION HERE -->
-
                             <figcaption>
-                                Add your caption here.
+                                Came for the chess, stayed for the friends
+                                I made at casual pub tournaments.
                             </figcaption>
 
                         </figure>
 
 
-                        <!-- Chess Polaroid 2 -->
+                        <!-- Eric Hansen -->
 
                         <figure class="polaroid">
 
                             <div class="snapshot">
 
-                                <div class="placeholder">
-                                    <span>♞</span>
-                                    <small>Photo 2</small>
-                                </div>
-
                                 <img
-                                    src="media/chess-2.jpg"
-                                    alt="Chess photo 2"
+                                    src="media/eric_hansen.jpg"
+                                    alt="Meeting Eric Hansen"
                                     loading="lazy"
-                                    hidden
                                 >
 
                             </div>
 
-                            <!-- EDIT YOUR CAPTION HERE -->
-
                             <figcaption>
-                                Add your caption here.
+                                Got to meet Eric Hansen,
+                                Canadian chess grandmaster!
                             </figcaption>
 
                         </figure>
@@ -771,63 +762,57 @@
                     <div class="polaroid-pair">
 
 
-                        <!-- Calisthenics Video 1 -->
+                        <!-- Handstand Video -->
 
                         <figure class="polaroid">
 
                             <div class="snapshot">
 
-                                <div class="placeholder">
-                                    <span>▷</span>
-                                    <small>Video 1</small>
-                                </div>
-
                                 <video
-                                    src="media/calisthenics-1.mp4"
+                                    src="media/handstand.mp4"
                                     controls
                                     playsinline
-                                    preload="none"
-                                    aria-label="Calisthenics video 1"
-                                    hidden>
+                                    preload="metadata"
+                                    aria-label="Handstand practice">
+
+                                    Your browser does not support
+                                    video playback.
+
                                 </video>
 
                             </div>
 
-                            <!-- EDIT YOUR CAPTION HERE -->
-
                             <figcaption>
-                                Add your caption here.
+                                Learning to see the world from
+                                a different perspective, literally.
                             </figcaption>
 
                         </figure>
 
 
-                        <!-- Calisthenics Video 2 -->
+                        <!-- Pull-ups Video -->
 
                         <figure class="polaroid">
 
                             <div class="snapshot">
 
-                                <div class="placeholder">
-                                    <span>▷</span>
-                                    <small>Video 2</small>
-                                </div>
-
                                 <video
-                                    src="media/calisthenics-2.mp4"
+                                    src="media/pullups.mp4"
                                     controls
                                     playsinline
-                                    preload="none"
-                                    aria-label="Calisthenics video 2"
-                                    hidden>
+                                    preload="metadata"
+                                    aria-label="Pull-ups">
+
+                                    Your browser does not support
+                                    video playback.
+
                                 </video>
 
                             </div>
 
-                            <!-- EDIT YOUR CAPTION HERE -->
-
                             <figcaption>
-                                Add your caption here.
+                                Getting a little stronger,
+                                one rep at a time.
                             </figcaption>
 
                         </figure>
@@ -848,64 +833,62 @@
                     <div class="polaroid-pair">
 
 
-                        <!-- Concert Polaroid 1 -->
+                        <!-- L'Impératrice -->
 
                         <figure class="polaroid">
 
                             <div class="snapshot">
 
-                                <div class="placeholder">
-                                    <span>♫</span>
-                                    <small>Photo 1</small>
-                                </div>
-
                                 <img
-                                    src="media/concerts-1.jpg"
-                                    alt="Concert photo 1"
+                                    src="media/l%27imperatrice.jpg"
+                                    alt="L'Impératrice concert"
                                     loading="lazy"
-                                    hidden
                                 >
 
                             </div>
 
-                            <!-- EDIT YOUR CAPTION HERE -->
-
                             <figcaption>
-                                Add your caption here.
+                                L'Impératrice — a French pop band
+                                and easily one of the best concerts
+                                I've been to.
                             </figcaption>
 
                         </figure>
 
 
-                        <!-- Concert Polaroid 2 -->
+                        <!-- Tinlicker -->
 
                         <figure class="polaroid">
 
                             <div class="snapshot">
 
-                                <div class="placeholder">
-                                    <span>♫</span>
-                                    <small>Photo 2</small>
-                                </div>
-
                                 <img
-                                    src="media/concerts-2.jpg"
-                                    alt="Concert photo 2"
+                                    src="media/tinlicker.jpg"
+                                    alt="Tinlicker concert"
                                     loading="lazy"
-                                    hidden
                                 >
 
                             </div>
 
-                            <!-- EDIT YOUR CAPTION HERE -->
-
                             <figcaption>
-                                Add your caption here.
+                                Tinlicker — a Dutch electronic duo
+                                whose live set I'd relive in a heartbeat.
                             </figcaption>
 
                         </figure>
 
                     </div>
+
+
+                    <!-- Personal concert note -->
+
+                    <p class="concert-note">
+
+                        20 concerts and counting! From Coldplay
+                        to The Weeknd to Depeche Mode, my music
+                        taste is all over the place. Ask me about it!
+
+                    </p>
 
                 </div>
 
@@ -1092,7 +1075,7 @@
 
                 url: null,
                 keywords: ["fatigue", "sleep"],
-                note: "Link to repo coming soon..."
+                note: "Link to repo coming soon"
             },
 
 
@@ -1133,7 +1116,7 @@
 
                 url: null,
                 keywords: [],
-                note: "Coming soon..."
+                note: "Coming soon"
             }
 
         ];
@@ -1508,52 +1491,6 @@
                     "on my GitHub profile.";
 
             });
-
-
-        /* ========================================
-           LOAD POLAROID PHOTOS AND VIDEOS
-
-           Empty placeholders remain visible until
-           you upload the corresponding media files.
-        ======================================== */
-
-        const mediaElements = document.querySelectorAll(
-            ".snapshot img, .snapshot video"
-        );
-
-
-        mediaElements.forEach(async element => {
-
-            try {
-
-                const response = await fetch(
-                    element.getAttribute("src"),
-                    { method: "HEAD" }
-                );
-
-
-                const contentType =
-                    response.headers.get("content-type") || "";
-
-
-                if (
-                    response.ok &&
-                    /^(image|video)\//i.test(contentType)
-                ) {
-
-                    element.hidden = false;
-
-                    element.previousElementSibling.hidden = true;
-
-                }
-
-            } catch (error) {
-
-                // Keep the placeholder if the file does not exist.
-
-            }
-
-        });
 
     </script>
 
